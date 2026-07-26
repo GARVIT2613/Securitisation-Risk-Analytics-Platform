@@ -1,0 +1,30 @@
+# Virtual Environment
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+
+# VS Code
+.vscode/
+
+# Power BI Cache
+*.pbix.autorecover
+
+# Excel
+~$*.xlsx
+
+# Outputs
+DATA/OUTPUT/
+
+# Validation Reports
+DATA/VALIDATION_REPORTS/
+
+# Python Cache
+.pytest_cache/
+
+# Environment
+.env
+
+# Logs
+*.log
