@@ -91,4 +91,4 @@ CREATE TABLE fact_auto_loans (
     CONSTRAINT PK_fact_auto_loans
         PRIMARY KEY (LoanID)
 
-); 
+);
