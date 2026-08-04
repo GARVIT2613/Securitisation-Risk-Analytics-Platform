@@ -1,0 +1,68 @@
+AUTO LOAN DATA VALIDATION REPORT
+==================================================
+
+Rows : 500
+Columns : 58
+
+Missing Values
+----------------------------
+LoanID                       0
+PoolID                       0
+BorrowerID                   0
+ServicerID                   0
+ServicerName                 0
+OriginationChannel           0
+OriginationDate              0
+CutoffDate                   0
+MaturityDate                 0
+OriginalLoanAmount           0
+OriginalTerm                 0
+RemainingTerm                0
+MonthsOnBook                 0
+InterestRate                 0
+MonthlyEMI                   0
+LoanPurpose                  0
+CurrentBalance               0
+ScheduledPaymentDue          0
+LastPaymentAmount            0
+LastPaymentDate              0
+DelinquencyStatus            0
+DelinquencyDays              0
+TotalPaymentsDue             0
+TotalPaymentsMade            0
+Times30DPD_Last12M           0
+Times60DPD_Last12M           0
+Times90DPD_Last12M           0
+VehicleMake                  0
+VehicleModel                 0
+VehicleYear                  0
+VehicleType                  0
+IsNewVehicle                 0
+OriginalVehicleValue         0
+CurrentVehicleValue          0
+LTV_AtOrigination            0
+LTV_Current                  0
+BorrowerAge                  0
+EmploymentType               0
+AnnualIncome_INR             0
+DTI_Ratio                    0
+CIBIL_Score_Origination      0
+CIBIL_Score_Current          0
+Region                       0
+State                        0
+IFRS9_Stage                  0
+PD_Estimate                  0
+LGD_Estimate                 0
+EAD                          0
+ECL_Provision                0
+IsDefaulted                  0
+IsModified                   0
+ModificationType           481
+LossAmount                   0
+RecoveryAmount               0
+NetLoss                      0
+PrepaymentAmount             0
+InsuranceType                0
+HasInsurance                 0
+
+Duplicate Rows : 0

@@ -1,13 +1,13 @@
 /*
 ===============================================================================
 File Name : 02_create_fact_auto_loans.sql
-Project   : Banking Securitisation Risk Assessment Platform
+Project   : Banking Securitisation Risk Analytics Platform
 
 Purpose:
-Creates the primary loan fact table.
+Stores loan-level information for securitised auto loans.
 
 Author    : Garvit Mehta
-Version   : 1.0
+Version   : 2.0
 ===============================================================================
 */
 
@@ -17,78 +17,152 @@ DROP TABLE IF EXISTS fact_auto_loans;
 
 CREATE TABLE fact_auto_loans (
 
+    -- -----------------------------------------------------------------------
     -- Primary Key
-    LoanID VARCHAR(50) NOT NULL,
+    -- -----------------------------------------------------------------------
 
-    -- Portfolio Information
-    PoolID VARCHAR(50) NOT NULL,
-    BorrowerID VARCHAR(50) NOT NULL,
-    ServicerID VARCHAR(50),
+    LoanID VARCHAR(30) NOT NULL,
+
+    -- -----------------------------------------------------------------------
+    -- Pool Information
+    -- -----------------------------------------------------------------------
+
+    PoolID VARCHAR(30) NOT NULL,
+    BorrowerID VARCHAR(30) NOT NULL,
+
+    ServicerID VARCHAR(30),
     ServicerName VARCHAR(100),
 
-    -- Loan Information
-    OriginationDate DATE NOT NULL,
-    CutoffDate DATE NOT NULL,
+    -- -----------------------------------------------------------------------
+    -- Loan Dates
+    -- -----------------------------------------------------------------------
+
+    OriginationDate DATE,
+    CutoffDate DATE,
     MaturityDate DATE,
 
-    OriginalLoanAmount DECIMAL(18,2) NOT NULL,
-    CurrentBalance DECIMAL(18,2) NOT NULL,
+    -- -----------------------------------------------------------------------
+    -- Loan Financials
+    -- -----------------------------------------------------------------------
+
+    OriginalLoanAmount DECIMAL(18,2),
+    CurrentBalance DECIMAL(18,2),
     MonthlyEMI DECIMAL(18,2),
 
-    InterestRate DECIMAL(5,2),
+    InterestRate DECIMAL(6,3),
 
     RemainingTerm INT,
 
-    -- Risk Metrics
-    LTV DECIMAL(5,2),
-    DTI DECIMAL(5,2),
+    -- -----------------------------------------------------------------------
+    -- Credit Risk Metrics
+    -- -----------------------------------------------------------------------
 
-    CIBILScore SMALLINT,
+    LTV_Current DECIMAL(8,2),
 
-    DelinquencyDays INT DEFAULT 0,
+    DTI_Ratio DECIMAL(8,2),
+
+    CIBIL_Score_Current SMALLINT,
+
+    DelinquencyDays INT,
 
     DelinquencyStatus VARCHAR(50),
 
-    IFRS9Stage VARCHAR(20),
+    IFRS9_Stage VARCHAR(20),
 
-    PD DECIMAL(6,4),
+    PD_Estimate DECIMAL(8,6),
 
-    LGD DECIMAL(6,4),
+    LGD_Estimate DECIMAL(8,6),
 
     EAD DECIMAL(18,2),
 
-    ECL DECIMAL(18,2),
+    ECL_Provision DECIMAL(18,2),
 
-    RecoveryRate DECIMAL(5,2),
-
+    -- -----------------------------------------------------------------------
     -- Borrower Information
-    AnnualIncome DECIMAL(18,2),
+    -- -----------------------------------------------------------------------
+
+    AnnualIncome_INR DECIMAL(18,2),
 
     EmploymentType VARCHAR(50),
 
-    -- Location
-    State VARCHAR(50),
+    BorrowerAge INT,
 
-    City VARCHAR(50),
+    Region VARCHAR(100),
 
-    -- Vehicle Details
-    VehicleManufacturer VARCHAR(100),
+    -- -----------------------------------------------------------------------
+    -- Vehicle Information
+    -- -----------------------------------------------------------------------
+
+    VehicleMake VARCHAR(100),
+
+    VehicleModel VARCHAR(100),
 
     VehicleType VARCHAR(50),
 
-    FuelType VARCHAR(50),
+    OriginalVehicleValue DECIMAL(18,2),
 
     CurrentVehicleValue DECIMAL(18,2),
 
-    -- Loan Status
-    LoanStatus VARCHAR(50) NOT NULL,
+    -- -----------------------------------------------------------------------
+    -- Loan Characteristics
+    -- -----------------------------------------------------------------------
 
+    OriginationChannel VARCHAR(100),
+
+    LoanPurpose VARCHAR(100),
+
+    -- -----------------------------------------------------------------------
+    -- Default & Loss Information
+    -- -----------------------------------------------------------------------
+
+    IsDefaulted BOOLEAN,
+
+    LossAmount DECIMAL(18,2),
+
+    RecoveryAmount DECIMAL(18,2),
+
+    NetLoss DECIMAL(18,2),
+
+    -- -----------------------------------------------------------------------
+    -- Loan Modification
+    -- -----------------------------------------------------------------------
+
+    IsModified BOOLEAN,
+
+    ModificationType VARCHAR(100),
+
+    -- -----------------------------------------------------------------------
+    -- Prepayment
+    -- -----------------------------------------------------------------------
+
+    PrepaymentAmount DECIMAL(18,2),
+
+    -- -----------------------------------------------------------------------
+    -- Insurance
+    -- -----------------------------------------------------------------------
+
+    InsuranceType VARCHAR(50),
+
+    HasInsurance BOOLEAN,
+
+    --  -----------------------------------------------------------------------
     -- Audit Columns
+    --  -----------------------------------------------------------------------
+
     CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
-    UpdatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    UpdatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+        ON UPDATE CURRENT_TIMESTAMP,
+
+    --  -----------------------------------------------------------------------
+    -- Constraints
+    --  -----------------------------------------------------------------------
 
     CONSTRAINT PK_fact_auto_loans
         PRIMARY KEY (LoanID)
 
-);
+)
+
+ENGINE = InnoDB
+DEFAULT CHARSET = utf8mb4
+COLLATE = utf8mb4_unicode_ci;

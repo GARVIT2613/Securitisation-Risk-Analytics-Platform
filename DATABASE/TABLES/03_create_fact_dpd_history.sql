@@ -1,13 +1,10 @@
 /*
 ===============================================================================
 File Name : 03_create_fact_dpd_history.sql
-Project   : Banking Securitisation Risk Assessment Platform
+Project   : Banking Securitisation Risk Analytics Platform
 
 Purpose:
-Stores the monthly delinquency (DPD) history for each loan.
-
-Author    : Garvit Mehta
-Version   : 1.0
+Stores monthly DPD history for each loan.
 ===============================================================================
 */
 
@@ -19,7 +16,7 @@ CREATE TABLE fact_dpd_history (
 
     DPDHistoryID INT AUTO_INCREMENT,
 
-    LoanID VARCHAR(50) NOT NULL,
+    LoanID VARCHAR(30) NOT NULL,
 
     ReportDate DATE NOT NULL,
 
@@ -49,14 +46,17 @@ CREATE TABLE fact_dpd_history (
     CONSTRAINT PK_fact_dpd_history
         PRIMARY KEY (DPDHistoryID),
 
-    CONSTRAINT FK_fact_dpd_history_Loan
+    CONSTRAINT UQ_fact_dpd_history
+        UNIQUE (LoanID, ReportDate),
+
+    CONSTRAINT FK_fact_dpd_history
         FOREIGN KEY (LoanID)
-        REFERENCES fact_auto_loans(LoanID)
+        REFERENCES fact_auto_loans (LoanID)
         ON UPDATE CASCADE
         ON DELETE RESTRICT
 
 )
 
-ENGINE = InnoDB
+ENGINE=InnoDB
 DEFAULT CHARSET=utf8mb4
 COLLATE=utf8mb4_unicode_ci;
