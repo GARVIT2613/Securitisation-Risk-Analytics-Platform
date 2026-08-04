@@ -4,7 +4,7 @@ from mysql.connector import Error
 DB_CONFIG = {
     "host": "localhost",
     "user": "root",
-    "password": "YOUR_PASSWORD",
+    "password": "Timomoti@2613",
     "database": "securitisation_risk_assessment"
 }
 
