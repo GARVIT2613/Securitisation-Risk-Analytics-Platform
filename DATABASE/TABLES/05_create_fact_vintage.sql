@@ -1,13 +1,10 @@
 /*
 ===============================================================================
 File Name : 05_create_fact_vintage.sql
-Project   : Banking Securitisation Risk Assessment Platform
+Project   : Banking Securitisation Risk Analytics Platform
 
 Purpose:
-Stores monthly vintage (cohort) performance metrics for loan portfolios.
-
-Author    : Garvit Mehta
-Version   : 1.0
+Stores vintage analysis metrics.
 ===============================================================================
 */
 
@@ -19,27 +16,35 @@ CREATE TABLE fact_vintage (
 
     VintageID INT AUTO_INCREMENT,
 
-    VintageMonth DATE NOT NULL,
+    VintageStartDate DATE NOT NULL,
 
-    ReportDate DATE NOT NULL,
+    OriginalLoanCount INT,
 
-    MonthsOnBook INT NOT NULL,
+    OriginalPoolBalance DECIMAL(18,2),
 
-    PoolID VARCHAR(50) NOT NULL,
+    MonthsOnBook INT,
 
-    TotalLoans INT NOT NULL,
+    CumulativeDefaults_Count INT,
 
-    OutstandingBalance DECIMAL(18,2) NOT NULL,
+    CumulativeDefaults_Balance DECIMAL(18,2),
 
-    DefaultAmount DECIMAL(18,2) DEFAULT 0,
+    CumulativeGrossLoss DECIMAL(18,2),
 
-    RecoveryAmount DECIMAL(18,2) DEFAULT 0,
+    CumulativeRecoveries DECIMAL(18,2),
 
-    CumulativeLoss DECIMAL(18,2) DEFAULT 0,
+    CumulativeNetLoss DECIMAL(18,2),
 
-    DefaultRate DECIMAL(6,2),
+    CumulativeNetLossRate DECIMAL(18,6),
 
-    RecoveryRate DECIMAL(6,2),
+    CumulativePrepayments DECIMAL(18,2),
+
+    RemainingPoolBalance DECIMAL(18,2),
+
+    PoolFactor DECIMAL(18,6),
+
+    CurrentDelinq30Plus INT,
+
+    MarginalLossRate DECIMAL(18,6),
 
     CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
@@ -47,13 +52,10 @@ CREATE TABLE fact_vintage (
         ON UPDATE CURRENT_TIMESTAMP,
 
     CONSTRAINT PK_fact_vintage
-        PRIMARY KEY (VintageID),
-
-    CONSTRAINT UQ_fact_vintage
-        UNIQUE (PoolID, VintageMonth, ReportDate)
+        PRIMARY KEY (VintageID)
 
 )
 
-ENGINE = InnoDB
-DEFAULT CHARSET = utf8mb4
-COLLATE = utf8mb4_unicode_ci;
+ENGINE=InnoDB
+DEFAULT CHARSET=utf8mb4
+COLLATE=utf8mb4_unicode_ci;

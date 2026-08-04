@@ -1,13 +1,10 @@
 /*
 ===============================================================================
 File Name : 04_create_fact_dynamic_loss.sql
-Project   : Banking Securitisation Risk Assessment Platform
+Project   : Banking Securitisation Risk Analytics Platform
 
 Purpose:
-Stores monthly portfolio-level loss metrics.
-
-Author    : Garvit Mehta
-Version   : 1.0
+Stores monthly portfolio loss and performance metrics.
 ===============================================================================
 */
 
@@ -19,23 +16,45 @@ CREATE TABLE fact_dynamic_loss (
 
     DynamicLossID INT AUTO_INCREMENT,
 
-    ReportDate DATE NOT NULL,
+    ReportingDate DATE NOT NULL,
 
-    PoolID VARCHAR(50) NOT NULL,
+    BOP_LoanCount INT,
 
-    TotalLoans INT NOT NULL,
+    BOP_Balance DECIMAL(18,2),
 
-    OutstandingBalance DECIMAL(18,2) NOT NULL,
+    NewDefaults_Count INT,
 
-    DefaultAmount DECIMAL(18,2) DEFAULT 0,
+    NewDefaults_Balance DECIMAL(18,2),
 
-    RecoveryAmount DECIMAL(18,2) DEFAULT 0,
+    GrossLoss_ThisMonth DECIMAL(18,2),
 
-    NetLossAmount DECIMAL(18,2) DEFAULT 0,
+    Recoveries_ThisMonth DECIMAL(18,2),
 
-    LossRate DECIMAL(6,2),
+    NetLoss_ThisMonth DECIMAL(18,2),
 
-    RecoveryRate DECIMAL(6,2),
+    Prepayments_ThisMonth DECIMAL(18,2),
+
+    ScheduledAmort DECIMAL(18,2),
+
+    EOP_Balance DECIMAL(18,2),
+
+    EOP_LoanCount INT,
+
+    CollectionsTotal DECIMAL(18,2),
+
+    BillingAmount DECIMAL(18,2),
+
+    CollectionEfficiency DECIMAL(8,4),
+
+    MonthlyDefaultRate DECIMAL(8,4),
+
+    MonthlyNetLossRate DECIMAL(8,4),
+
+    SMM DECIMAL(8,4),
+
+    CPR_Annualised DECIMAL(8,4),
+
+    ExcessSpread_Monthly DECIMAL(8,4),
 
     CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
@@ -46,7 +65,7 @@ CREATE TABLE fact_dynamic_loss (
         PRIMARY KEY (DynamicLossID),
 
     CONSTRAINT UQ_dynamic_loss
-        UNIQUE (PoolID, ReportDate)
+        UNIQUE (ReportingDate)
 
 )
 

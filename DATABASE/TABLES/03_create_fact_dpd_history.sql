@@ -4,7 +4,7 @@ File Name : 03_create_fact_dpd_history.sql
 Project   : Banking Securitisation Risk Analytics Platform
 
 Purpose:
-Stores monthly DPD history for each loan.
+Stores monthly Days Past Due (DPD) history for each securitised loan.
 ===============================================================================
 */
 
@@ -18,25 +18,39 @@ CREATE TABLE fact_dpd_history (
 
     LoanID VARCHAR(30) NOT NULL,
 
-    ReportDate DATE NOT NULL,
+    PoolID VARCHAR(30),
 
-    DaysPastDue INT NOT NULL DEFAULT 0,
+    SnapshotDate DATE NOT NULL,
 
-    DPDBucket VARCHAR(20),
+    DPD_Days INT NOT NULL,
 
-    PrincipalOutstanding DECIMAL(18,2),
+    DPD_Bucket VARCHAR(20),
 
-    InterestOutstanding DECIMAL(18,2),
+    DPD_Bucket_Prior VARCHAR(20),
 
-    TotalOutstanding DECIMAL(18,2),
+    CurrentBalance DECIMAL(18,2),
 
-    EMIAmount DECIMAL(18,2),
+    AmountOverdue DECIMAL(18,2),
 
-    EMIReceived DECIMAL(18,2),
+    EMIsOverdue INT,
 
-    PaymentStatus VARCHAR(30),
+    LastPaymentDate DATE,
 
-    CollectionStatus VARCHAR(50),
+    LastPaymentAmount DECIMAL(18,2),
+
+    CureFlag BOOLEAN,
+
+    RollFlag BOOLEAN,
+
+    RepossessionFlag BOOLEAN,
+
+    WriteOffFlag BOOLEAN,
+
+    RBI_SMA_Class VARCHAR(20),
+
+    ConsecutiveMonthsDelinquent INT,
+
+    TransitionType VARCHAR(50),
 
     CreatedAt TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
 
@@ -46,14 +60,9 @@ CREATE TABLE fact_dpd_history (
     CONSTRAINT PK_fact_dpd_history
         PRIMARY KEY (DPDHistoryID),
 
-    CONSTRAINT UQ_fact_dpd_history
-        UNIQUE (LoanID, ReportDate),
-
     CONSTRAINT FK_fact_dpd_history
         FOREIGN KEY (LoanID)
-        REFERENCES fact_auto_loans (LoanID)
-        ON UPDATE CASCADE
-        ON DELETE RESTRICT
+        REFERENCES fact_auto_loans(LoanID)
 
 )
 
