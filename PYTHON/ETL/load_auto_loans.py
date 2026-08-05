@@ -46,22 +46,66 @@ database_columns = [
     "ServicerID",
     "ServicerName",
 
+    "OriginationChannel",
+
     "OriginationDate",
     "CutoffDate",
     "MaturityDate",
 
     "OriginalLoanAmount",
-    "CurrentBalance",
-    "MonthlyEMI",
-    "InterestRate",
-    "RemainingTerm",
 
+    "OriginalTerm",
+    "RemainingTerm",
+    "MonthsOnBook",
+
+    "InterestRate",
+
+    "MonthlyEMI",
+
+    "LoanPurpose",
+
+    "CurrentBalance",
+
+    "ScheduledPaymentDue",
+
+    "LastPaymentAmount",
+    "LastPaymentDate",
+
+    "DelinquencyStatus",
+    "DelinquencyDays",
+
+    "TotalPaymentsDue",
+    "TotalPaymentsMade",
+
+    "Times30DPD_Last12M",
+    "Times60DPD_Last12M",
+    "Times90DPD_Last12M",
+
+    "VehicleMake",
+    "VehicleModel",
+    "VehicleYear",
+    "VehicleType",
+    "IsNewVehicle",
+
+    "OriginalVehicleValue",
+    "CurrentVehicleValue",
+
+    "LTV_AtOrigination",
     "LTV_Current",
+
+    "BorrowerAge",
+
+    "EmploymentType",
+
+    "AnnualIncome_INR",
+
     "DTI_Ratio",
+
+    "CIBIL_Score_Origination",
     "CIBIL_Score_Current",
 
-    "DelinquencyDays",
-    "DelinquencyStatus",
+    "Region",
+    "State",
 
     "IFRS9_Stage",
 
@@ -70,28 +114,14 @@ database_columns = [
     "EAD",
     "ECL_Provision",
 
-    "AnnualIncome_INR",
-    "EmploymentType",
-    "BorrowerAge",
-    "Region",
-
-    "VehicleMake",
-    "VehicleModel",
-    "VehicleType",
-    "OriginalVehicleValue",
-    "CurrentVehicleValue",
-
-    "OriginationChannel",
-    "LoanPurpose",
-
     "IsDefaulted",
+
+    "IsModified",
+    "ModificationType",
 
     "LossAmount",
     "RecoveryAmount",
     "NetLoss",
-
-    "IsModified",
-    "ModificationType",
 
     "PrepaymentAmount",
 
@@ -130,41 +160,56 @@ PoolID,
 BorrowerID,
 ServicerID,
 ServicerName,
+OriginationChannel,
 OriginationDate,
 CutoffDate,
 MaturityDate,
 OriginalLoanAmount,
-CurrentBalance,
-MonthlyEMI,
-InterestRate,
+OriginalTerm,
 RemainingTerm,
-LTV_Current,
-DTI_Ratio,
-CIBIL_Score_Current,
-DelinquencyDays,
+MonthsOnBook,
+InterestRate,
+MonthlyEMI,
+LoanPurpose,
+CurrentBalance,
+ScheduledPaymentDue,
+LastPaymentAmount,
+LastPaymentDate,
 DelinquencyStatus,
+DelinquencyDays,
+TotalPaymentsDue,
+TotalPaymentsMade,
+Times30DPD_Last12M,
+Times60DPD_Last12M,
+Times90DPD_Last12M,
+VehicleMake,
+VehicleModel,
+VehicleYear,
+VehicleType,
+IsNewVehicle,
+OriginalVehicleValue,
+CurrentVehicleValue,
+LTV_AtOrigination,
+LTV_Current,
+BorrowerAge,
+EmploymentType,
+AnnualIncome_INR,
+DTI_Ratio,
+CIBIL_Score_Origination,
+CIBIL_Score_Current,
+Region,
+State,
 IFRS9_Stage,
 PD_Estimate,
 LGD_Estimate,
 EAD,
 ECL_Provision,
-AnnualIncome_INR,
-EmploymentType,
-BorrowerAge,
-Region,
-VehicleMake,
-VehicleModel,
-VehicleType,
-OriginalVehicleValue,
-CurrentVehicleValue,
-OriginationChannel,
-LoanPurpose,
 IsDefaulted,
+IsModified,
+ModificationType,
 LossAmount,
 RecoveryAmount,
 NetLoss,
-IsModified,
-ModificationType,
 PrepaymentAmount,
 InsuranceType,
 HasInsurance
@@ -173,6 +218,9 @@ HasInsurance
 
 VALUES (
 
+%s,%s,%s,%s,%s,
+%s,%s,%s,%s,%s,
+%s,%s,%s,%s,%s,
 %s,%s,%s,%s,%s,
 %s,%s,%s,%s,%s,
 %s,%s,%s,%s,%s,
